@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Roadmap — Eagle! MiniGolf Architect</title>
+  <meta name="description" content="Explore what's shipped, in progress, up next, and being explored for Eagle! MiniGolf Architect.">
+  <meta property="og:title" content="Eagle! MiniGolf Architect — Public Roadmap">
+  <meta property="og:description" content="Track shipped milestones, active builds, and upcoming features across Architect, Tycoon, 1st-Person &amp; Modding.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deathsgrip.github.io/eagle-minigolf-website/roadmap.html">
+  <meta property="og:image" content="https://deathsgrip.github.io/eagle-minigolf-website/assets/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("eagle_ui_theme") || ""; } catch (e) {}
+      var t = q || saved || "sunlit";
+      if (["sunlit", "nordic", "championship", "clubhouse"].indexOf(t) === -1) t = "sunlit";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
+  <script defer src="content/roadmap.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="15" stroke="currentColor" stroke-width="3.2" opacity="0.92"/>
+            <path d="M18 46.5c6.2-3.4 21.8-3.4 28 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M31 48V15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M31 15.5l17.5 6.8c.9.35.9 1.65 0 2L31 31V15.5z" fill="currentColor"/>
+            <circle cx="42.5" cy="44" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EAGLE!</span>
+          <span class="brand-sub">Roadmap</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="index.html#biomes">Biomes</a>
+        <a href="blog.html">Blog</a>
+        <a href="roadmap.html" class="active">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="UI visual style">
+        <button class="theme-btn" type="button" data-theme-set="sunlit">
+          <span class="theme-dot" style="background:#12784B"></span>Sunlit
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="nordic">
+          <span class="theme-dot" style="background:#26C993"></span>Nordic
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="championship">
+          <span class="theme-dot" style="background:#EAB308"></span>Pro
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="clubhouse">
+          <span class="theme-dot" style="background:#38BDF8"></span>Classic
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="press-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-gold">Updated <span id="roadmap-updated">Dec 31, 2026</span></span>
+        <h1>Development Roadmap</h1>
+        <p class="lead" style="max-width:700px;">A live look at what’s shipped, what’s in active development, and where Eagle! MiniGolf Architect is headed next—managed cleanly from <code>content/roadmap.js</code>.</p>
+
+        <div class="roadmap-stats" id="roadmap-stats"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="blog-toolbar">
+          <div class="filter-pills" id="roadmap-areas" role="tablist" aria-label="Filter roadmap by area"></div>
+          <div class="segmented" role="group" aria-label="Roadmap layout view">
+            <button class="seg-btn active" type="button" data-rm-view="board">Board</button>
+            <button class="seg-btn" type="button" data-rm-view="list">List</button>
+          </div>
+        </div>
+
+        <div class="roadmap-board" id="roadmap-board"></div>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="surface-card cta-banner">
+          <div>
+            <h2>Have an Idea for a New Biome or Obstacle?</h2>
+            <p>Priorities evolve with player playtesting and feedback. Read our latest devlogs or join the community once Discord is wired up.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary" href="blog.html">Read Latest Devlogs</a>
+            <a class="btn btn-secondary" href="#discord" data-config-link="discordInviteUrl" data-label="Discord Community">Suggest on Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Eagle! MiniGolf Architect. Roadmap priorities may shift with player feedback.</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="blog.html">Blog</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -122,19 +122,20 @@
     { title: "Sakura Zen Reflection", sub: "Cherry-Blossom Garden Biome", tag: "Zen", src: "assets/audio/biome_sakura_zen_gardens.ogg" }
   ];
 
-  var NEWS_ITEMS = [
-    { tag: "NEW", date: "v1.0.4", title: "4 Selectable Modern UI Themes", body: "Switch live between Sunlit Editorial Clubhouse, Nordic Botanical Glass, Modern Championship Broadcast, and Classic Clubhouse in Settings." },
-    { tag: "UPDATE", date: "v1.0.4", title: "In-Game Bug Reporter & Diagnostics", body: "Capture up to 4 screenshots, automatically scrubbed logs, and session diagnostics into a single offline report from the menu or HUD." },
-    { tag: "MODS", date: "v1.0.3", title: "Shareable 1st-Person Mod Courses", body: "Export Sandbox or Career courses as shareable 1st-Person mod packs with automatic required-mod checks in the Mods menu." },
-    { tag: "CONTENT", date: "v1.0.2", title: "12 New Biome Kinetic Obstacles", body: "Challenge guests and 1st-person players with themed windmills, pendulums, flippers, lighthouses, and spinning gates across all biomes." }
-  ];
+  var POSTS = Array.isArray(window.EAGLE_CONTENT_POSTS) ? window.EAGLE_CONTENT_POSTS : [];
+  var NEWS_ITEMS = POSTS.length > 0
+    ? POSTS.slice(0, 4).map(function (p) {
+        return { slug: p.slug, tag: p.tag, date: p.version || p.date, title: p.title, body: p.excerpt };
+      })
+    : [
+        { slug: "", tag: "NEW", date: "v1.0.4", title: "4 Selectable Modern UI Themes", body: "Switch live between Sunlit Editorial, Nordic Mist, Championship Pro, and Classic Clubhouse in Settings." }
+      ];
 
-  var CHANGELOG_ITEMS = [
-    { version: "v1.0.4", date: "Dec 2026", title: "UI Themes, Bug Reporter & Localization", bullets: ["4 live-switchable UI themes with Sunlit Editorial as default.", "Offline bug reporter ZIP with 4 screenshots & PII log scrubbing.", "16 language packs polished including full RTL Arabic layout."] },
-    { version: "v1.0.3", date: "Dec 2026", title: "Mod Courses & Smooth Menu Preload", bullets: ["Shareable 1st-person course packs with required-mod safeguards.", "Smooth 60s Main Menu showcase cycling with background preload.", "Zero leaked physics shapes on Physics Test Rig exit."] },
-    { version: "v1.0.2", date: "Dec 2026", title: "Build Tools, Tutorials & Speed", bullets: ["Dedicated Build Tools dock category & draggable tutorial cards.", "Benchmarks moved into Settings with faster graphics switching.", "12 biome kinetic obstacles & stronger objective feedback."] },
-    { version: "v1.0.1", date: "Dec 2026", title: "1st-Person Putting & Balance", bullets: ["Forfeit Hole / Match, Hold [Alt] hint, NPC toggle & mid-match save.", "Rebalanced building/staff costs & single active character perk.", "Sequential full-length biome soundtrack playback."] }
-  ];
+  var CHANGELOG_ITEMS = Array.isArray(window.EAGLE_CONTENT_CHANGELOG)
+    ? window.EAGLE_CONTENT_CHANGELOG.map(function (rel) {
+        return { version: rel.version, date: rel.date, title: rel.title, bullets: rel.highlights || [] };
+      })
+    : [];
 
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
@@ -418,8 +419,9 @@
       });
     } else {
       NEWS_ITEMS.forEach(function (item) {
-        var card = document.createElement("article");
-        card.className = "news-card";
+        var card = document.createElement(item.slug ? "a" : "article");
+        card.className = "news-card" + (item.slug ? " news-card-link" : "");
+        if (item.slug) card.href = "blog.html?post=" + encodeURIComponent(item.slug);
         card.innerHTML = '<div class="news-card-head"><span class="chip">' + item.tag +
           '</span><span class="time-label">' + item.date + '</span></div>' +
           '<h3>' + item.title + '</h3><p>' + item.body + '</p>';
@@ -470,5 +472,294 @@
       if (ev.key === "ArrowLeft") openLightbox(lbIdx - 1);
       if (ev.key === "ArrowRight") openLightbox(lbIdx + 1);
     });
+  }
+
+  // =========================================================================
+  // Blog Page (blog.html)
+  // =========================================================================
+  var blogListView = document.getElementById("blog-list-view");
+  var blogArticleView = document.getElementById("blog-article-view");
+  var blogArticleContent = document.getElementById("blog-article-content");
+  var blogFeatured = document.getElementById("blog-featured");
+  var blogGrid = document.getElementById("blog-grid");
+  var blogCats = document.getElementById("blog-categories");
+  var blogSearch = document.getElementById("blog-search");
+  var blogEmpty = document.getElementById("blog-empty");
+  var blogHero = document.getElementById("blog-hero");
+
+  if (blogListView && blogGrid && POSTS.length > 0) {
+    var activeCategory = "All";
+    var searchTerm = "";
+    var categories = ["All"];
+    POSTS.forEach(function (p) {
+      if (p.category && categories.indexOf(p.category) === -1) categories.push(p.category);
+    });
+
+    function escHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateUrlPost(slug) {
+      try {
+        var url = new URL(window.location.href);
+        if (slug) url.searchParams.set("post", slug);
+        else url.searchParams.delete("post");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+
+    function showArticle(slug) {
+      var idx = -1;
+      for (var i = 0; i < POSTS.length; i++) {
+        if (POSTS[i].slug === slug) { idx = i; break; }
+      }
+      if (idx < 0) { showBlogList(); return; }
+      var post = POSTS[idx];
+      var prev = idx > 0 ? POSTS[idx - 1] : null;
+      var next = idx < POSTS.length - 1 ? POSTS[idx + 1] : null;
+
+      var paragraphsHtml = (post.paragraphs || []).map(function (p) { return "<p>" + escHtml(p) + "</p>"; }).join("");
+      var highlightsHtml = (post.highlights && post.highlights.length > 0)
+        ? '<div class="article-highlights"><h3>Highlights</h3><ul>' +
+          post.highlights.map(function (h) { return "<li>" + escHtml(h) + "</li>"; }).join("") +
+          '</ul></div>'
+        : "";
+
+      var navHtml = '<div class="article-nav">' +
+        (prev ? '<button class="article-nav-btn" type="button" data-open-post="' + escHtml(prev.slug) + '"><span class="fact-label">Newer Post</span><strong>' + escHtml(prev.title) + '</strong></button>' : '<div></div>') +
+        (next ? '<button class="article-nav-btn is-next" type="button" data-open-post="' + escHtml(next.slug) + '"><span class="fact-label">Older Post</span><strong>' + escHtml(next.title) + '</strong></button>' : '<div></div>') +
+        '</div>';
+
+      blogArticleContent.innerHTML =
+        '<div class="article-topbar">' +
+          '<button class="btn btn-secondary btn-sm" type="button" id="article-back-btn">&larr; All Posts</button>' +
+          '<button class="btn btn-secondary btn-sm" type="button" id="article-share-btn">Copy Share Link</button>' +
+        '</div>' +
+        '<div class="post-meta-row">' +
+          '<span class="chip chip-gold">' + escHtml(post.category || post.tag) + '</span>' +
+          '<span class="chip">' + escHtml(post.version) + '</span>' +
+          '<span>' + escHtml(post.date) + ' · ' + escHtml(post.readTime) + '</span>' +
+        '</div>' +
+        '<h2 style="margin-top:14px;font-size:clamp(1.6rem,2.8vw,2.3rem);">' + escHtml(post.title) + '</h2>' +
+        '<div class="article-cover"><img src="' + escHtml(post.coverImg) + '" alt="' + escHtml(post.coverAlt || post.title) + '"></div>' +
+        '<div class="article-prose">' + paragraphsHtml + '</div>' +
+        highlightsHtml +
+        navHtml;
+
+      blogListView.style.display = "none";
+      if (blogHero) blogHero.style.display = "none";
+      blogArticleView.style.display = "block";
+      updateUrlPost(slug);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("article-back-btn").addEventListener("click", showBlogList);
+      document.getElementById("article-share-btn").addEventListener("click", function () {
+        var shareUrl = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () { showToast("Post link copied!"); }).catch(function () { showToast("Copy the URL from your address bar"); });
+        } else {
+          showToast("Copy the URL from your address bar");
+        }
+      });
+      blogArticleContent.querySelectorAll("[data-open-post]").forEach(function (btn) {
+        btn.addEventListener("click", function () { showArticle(btn.getAttribute("data-open-post")); });
+      });
+    }
+
+    function showBlogList() {
+      blogArticleView.style.display = "none";
+      if (blogHero) blogHero.style.display = "";
+      blogListView.style.display = "";
+      updateUrlPost("");
+      renderBlogList();
+    }
+
+    function renderBlogList() {
+      var q = searchTerm.trim().toLowerCase();
+      var filtered = POSTS.filter(function (p) {
+        var catOk = activeCategory === "All" || p.category === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        var hay = (p.title + " " + p.excerpt + " " + p.category + " " + p.version + " " + (p.highlights || []).join(" ")).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      blogFeatured.innerHTML = "";
+      blogGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        blogEmpty.style.display = "block";
+        return;
+      }
+      blogEmpty.style.display = "none";
+
+      var gridPosts = filtered;
+      if (activeCategory === "All" && !q) {
+        var fp = filtered[0];
+        var feat = document.createElement("article");
+        feat.className = "surface-card featured-post";
+        feat.innerHTML =
+          '<div class="featured-post-media"><img src="' + escHtml(fp.coverImg) + '" alt="' + escHtml(fp.coverAlt || fp.title) + '"></div>' +
+          '<div class="featured-post-body">' +
+            '<div class="post-meta-row">' +
+              '<span class="chip chip-gold">Featured · ' + escHtml(fp.category) + '</span>' +
+              '<span class="chip">' + escHtml(fp.version) + '</span>' +
+              '<span>' + escHtml(fp.date) + ' · ' + escHtml(fp.readTime) + '</span>' +
+            '</div>' +
+            '<h2>' + escHtml(fp.title) + '</h2>' +
+            '<p>' + escHtml(fp.excerpt) + '</p>' +
+            '<div style="margin-top:6px;"><span class="btn btn-primary btn-sm">Read Full Devlog &rarr;</span></div>' +
+          '</div>';
+        feat.addEventListener("click", function () { showArticle(fp.slug); });
+        blogFeatured.appendChild(feat);
+        gridPosts = filtered.slice(1);
+      }
+
+      gridPosts.forEach(function (p) {
+        var card = document.createElement("button");
+        card.type = "button";
+        card.className = "surface-card blog-card";
+        card.innerHTML =
+          '<div class="blog-card-media"><img src="' + escHtml(p.coverImg) + '" alt="' + escHtml(p.coverAlt || p.title) + '"></div>' +
+          '<div class="blog-card-body">' +
+            '<div class="post-meta-row">' +
+              '<span class="chip">' + escHtml(p.category) + '</span>' +
+              '<span class="chip chip-gold">' + escHtml(p.version) + '</span>' +
+              '<span>' + escHtml(p.date) + '</span>' +
+            '</div>' +
+            '<h3>' + escHtml(p.title) + '</h3>' +
+            '<p>' + escHtml(p.excerpt) + '</p>' +
+            '<div class="blog-card-footer"><span>' + escHtml(p.readTime) + '</span><span>Read &rarr;</span></div>' +
+          '</div>';
+        card.addEventListener("click", function () { showArticle(p.slug); });
+        blogGrid.appendChild(card);
+      });
+    }
+
+    if (blogCats) {
+      categories.forEach(function (cat) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (cat === "All" ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", function () {
+          activeCategory = cat;
+          blogCats.querySelectorAll(".filter-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderBlogList();
+        });
+        blogCats.appendChild(btn);
+      });
+    }
+
+    if (blogSearch) {
+      blogSearch.addEventListener("input", function () {
+        searchTerm = blogSearch.value || "";
+        renderBlogList();
+      });
+    }
+
+    var urlPost = new URLSearchParams(window.location.search).get("post");
+    if (urlPost) showArticle(urlPost);
+    else renderBlogList();
+  }
+
+  // =========================================================================
+  // Roadmap Page (roadmap.html)
+  // =========================================================================
+  var rmBoard = document.getElementById("roadmap-board");
+  var rmStats = document.getElementById("roadmap-stats");
+  var rmAreas = document.getElementById("roadmap-areas");
+  var rmUpdated = document.getElementById("roadmap-updated");
+  var rmData = window.EAGLE_ROADMAP;
+
+  if (rmBoard && rmData && Array.isArray(rmData.columns)) {
+    if (rmUpdated && rmData.lastUpdated) rmUpdated.textContent = rmData.lastUpdated;
+
+    var activeArea = "All Areas";
+    var areas = ["All Areas"];
+    rmData.columns.forEach(function (col) {
+      (col.items || []).forEach(function (item) {
+        if (item.area && areas.indexOf(item.area) === -1) areas.push(item.area);
+      });
+    });
+
+    if (rmStats) {
+      rmStats.innerHTML = rmData.columns.map(function (col) {
+        return '<div class="surface-card rm-stat status-' + col.id + '">' +
+          '<span class="rm-stat-num">' + (col.items || []).length + '</span>' +
+          '<span class="rm-stat-label">' + col.label + '</span>' +
+        '</div>';
+      }).join("");
+    }
+
+    function renderRoadmap() {
+      rmBoard.innerHTML = "";
+      rmData.columns.forEach(function (col) {
+        var visibleItems = (col.items || []).filter(function (it) {
+          return activeArea === "All Areas" || it.area === activeArea;
+        });
+        var colEl = document.createElement("section");
+        colEl.className = "surface-card rm-col status-" + col.id;
+
+        var itemsHtml = visibleItems.map(function (it) {
+          var progHtml = (typeof it.progress === "number")
+            ? '<div class="rm-progress">' +
+                '<div class="rm-progress-row"><span>Progress</span><span>' + it.progress + '%</span></div>' +
+                '<div class="rm-progress-track"><div class="rm-progress-fill" style="width:' + Math.max(0, Math.min(100, it.progress)) + '%"></div></div>' +
+              '</div>'
+            : "";
+          return '<article class="rm-card">' +
+            '<div class="rm-card-tags">' +
+              '<span class="chip">' + it.area + '</span>' +
+              '<span class="chip chip-gold">' + it.milestone + '</span>' +
+            '</div>' +
+            '<h4>' + it.title + '</h4>' +
+            '<p>' + it.summary + '</p>' +
+            progHtml +
+          '</article>';
+        }).join("");
+
+        if (!itemsHtml) {
+          itemsHtml = '<p style="margin:6px 0;font-size:0.84rem;color:var(--text-muted);">No items in this area.</p>';
+        }
+
+        colEl.innerHTML =
+          '<div class="rm-col-head">' +
+            '<div><div class="rm-col-title">' + col.label + '</div><div class="rm-col-sub">' + col.subtitle + '</div></div>' +
+            '<span class="rm-count">' + visibleItems.length + '</span>' +
+          '</div>' +
+          '<div class="rm-items">' + itemsHtml + '</div>';
+        rmBoard.appendChild(colEl);
+      });
+    }
+
+    if (rmAreas) {
+      areas.forEach(function (area) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (area === "All Areas" ? " active" : "");
+        btn.textContent = area;
+        btn.addEventListener("click", function () {
+          activeArea = area;
+          rmAreas.querySelectorAll(".filter-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          renderRoadmap();
+        });
+        rmAreas.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll("[data-rm-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-rm-view");
+        document.querySelectorAll("[data-rm-view]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        rmBoard.classList.toggle("is-list", mode === "list");
+      });
+    });
+
+    renderRoadmap();
   }
 })();

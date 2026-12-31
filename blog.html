@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devlog &amp; News — Eagle! MiniGolf Architect</title>
+  <meta name="description" content="Latest devlogs, patch notes, art &amp; audio deep dives, and community updates for Eagle! MiniGolf Architect.">
+  <meta property="og:title" content="Eagle! MiniGolf Architect — Devlog &amp; News">
+  <meta property="og:description" content="Follow development updates, patch notes, biome art drops, and soundtrack news.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deathsgrip.github.io/eagle-minigolf-website/blog.html">
+  <meta property="og:image" content="https://deathsgrip.github.io/eagle-minigolf-website/assets/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("eagle_ui_theme") || ""; } catch (e) {}
+      var t = q || saved || "sunlit";
+      if (["sunlit", "nordic", "championship", "clubhouse"].indexOf(t) === -1) t = "sunlit";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
+  <script defer src="content/posts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="15" stroke="currentColor" stroke-width="3.2" opacity="0.92"/>
+            <path d="M18 46.5c6.2-3.4 21.8-3.4 28 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M31 48V15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M31 15.5l17.5 6.8c.9.35.9 1.65 0 2L31 31V15.5z" fill="currentColor"/>
+            <circle cx="42.5" cy="44" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EAGLE!</span>
+          <span class="brand-sub">Devlog &amp; News</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="index.html#biomes">Biomes</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="UI visual style">
+        <button class="theme-btn" type="button" data-theme-set="sunlit">
+          <span class="theme-dot" style="background:#12784B"></span>Sunlit
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="nordic">
+          <span class="theme-dot" style="background:#26C993"></span>Nordic
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="championship">
+          <span class="theme-dot" style="background:#EAB308"></span>Pro
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="clubhouse">
+          <span class="theme-dot" style="background:#38BDF8"></span>Classic
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="press-hero" id="blog-hero">
+      <div class="container">
+        <span class="eyebrow">Clubhouse Dispatch</span>
+        <h1>Devlog &amp; Patch Notes</h1>
+        <p class="lead" style="max-width:680px;">Updates, behind-the-scenes engineering, biome art drops, and balance notes—powered by a single file in <code>content/posts.js</code>.</p>
+      </div>
+    </section>
+
+    <!-- Blog List View -->
+    <section class="section section-tight" id="blog-list-view">
+      <div class="container">
+        <div id="blog-featured"></div>
+
+        <div class="blog-toolbar">
+          <div class="filter-pills" id="blog-categories" role="tablist" aria-label="Filter posts by category"></div>
+          <input class="search-input" type="search" id="blog-search" placeholder="Search devlogs &amp; patch notes…" aria-label="Search posts">
+        </div>
+
+        <div class="blog-grid" id="blog-grid"></div>
+        <div class="surface-card empty-state" id="blog-empty" style="display:none;">
+          <h3>No matching posts found</h3>
+          <p>Try clearing your search filter or switching back to <strong>All</strong> categories.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Article Reader View -->
+    <section class="section section-tight" id="blog-article-view" style="display:none;">
+      <div class="container">
+        <div class="article-shell surface-card" id="blog-article-content"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="surface-card cta-banner">
+          <div>
+            <h2>Want to See What’s Coming Next?</h2>
+            <p>Check the public roadmap for shipped features, active work in progress, and ideas we’re exploring with players.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary" href="roadmap.html">View Roadmap</a>
+            <a class="btn btn-secondary" href="#discord" data-config-link="discordInviteUrl" data-label="Discord Community">Join Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Eagle! MiniGolf Architect. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="blog.html">Blog</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
