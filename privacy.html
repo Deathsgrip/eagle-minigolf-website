@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy (Draft) — Eagle! MiniGolf Architect</title>
+  <meta name="description" content="Draft Privacy Policy for Eagle! MiniGolf Architect detailing voluntary bug reports, zero tracking, strict no-PII immediate deletion, and 60-day auto-expiry.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("eagle_ui_theme") || ""; } catch (e) {}
+      var t = q || saved || "sunlit";
+      if (["sunlit", "nordic", "championship", "clubhouse"].indexOf(t) === -1) t = "sunlit";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="15" stroke="currentColor" stroke-width="3.2" opacity="0.92"/>
+            <path d="M18 46.5c6.2-3.4 21.8-3.4 28 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M31 48V15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M31 15.5l17.5 6.8c.9.35.9 1.65 0 2L31 31V15.5z" fill="currentColor"/>
+            <circle cx="42.5" cy="44" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EAGLE!</span>
+          <span class="brand-sub">Privacy Policy</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="index.html#biomes">Biomes</a>
+        <a href="blog.html">Blog</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="UI visual style">
+        <button class="theme-btn" type="button" data-theme-set="sunlit">
+          <span class="theme-dot" style="background:#12784B"></span>Sunlit
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="nordic">
+          <span class="theme-dot" style="background:#26C993"></span>Nordic
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="championship">
+          <span class="theme-dot" style="background:#EAB308"></span>Pro
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="clubhouse">
+          <span class="theme-dot" style="background:#38BDF8"></span>Classic
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="press-hero">
+      <div class="container">
+        <span class="eyebrow">Draft &mdash; For Legal Review</span>
+        <h1>Privacy Policy</h1>
+        <p class="lead" style="max-width:720px;">
+          Effective Date: <strong>[Effective Date]</strong> &middot; Developer: <strong>[Studio / Developer Name]</strong> &middot; Contact: <strong>[Contact Email]</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="surface-card article-shell" style="max-width:860px;margin:0 auto;padding:28px 32px;line-height:1.65;">
+          <p style="padding:12px 16px;border-radius:10px;border:1px solid rgba(234,179,8,0.5);background:rgba(234,179,8,0.12);margin-top:0;">
+            <strong>Draft Notice:</strong> This is a plain-English starting draft tailored to Eagle! MiniGolf Architect. Review with a qualified solicitor/privacy attorney and replace bracketed placeholders before commercial release.
+          </p>
+
+          <h2>1. Summary</h2>
+          <ul>
+            <li><strong>No accounts</strong> are required to play Eagle! MiniGolf Architect.</li>
+            <li><strong>No ads, no data selling, and no background telemetry</strong> inside the game.</li>
+            <li>The game only sends data online if you explicitly click <strong>Send Report Automatically</strong> in the Bug Reporter.</li>
+            <li><strong>Do NOT include personal information</strong> in bug reports or screenshots &mdash; <strong>any report containing personal information will be deleted immediately.</strong></li>
+            <li>All submitted bug reports and archives are <strong>automatically deleted after 60 days</strong>.</li>
+          </ul>
+
+          <h2>2. Information We Collect (Voluntary Bug Reports Only)</h2>
+          <p>When you opt in to submit a bug report online (or save one locally via <em>Collect Offline Report (.zip)</em>), the archive may contain:</p>
+          <ul>
+            <li><strong>Required report details:</strong> Category, Severity, Summary Title, Description, and Steps to Reproduce.</li>
+            <li><strong>Screenshots (optional):</strong> Up to 4 images (PNG, JPG, WebP; max 20 MB total).</li>
+            <li><strong>Diagnostic snapshot (optional, default on):</strong> Non-personal hardware, renderer, resolution, settings, FPS/memory stats, active mode/map/camera/tool state, hole/guest/staff counts, weather/lighting, and loaded mod summaries.</li>
+            <li><strong>Scrubbed logs &amp; recent actions (optional, default on):</strong> Recent breadcrumbs and log tail (max 512 KB) after automated scrubbing.</li>
+            <li><strong>Sanitized course layout JSON (optional, default off):</strong> Course structure with names, visitors, and staff stripped out.</li>
+          </ul>
+          <p>We do <strong>not</strong> ask for or intentionally collect your real name, email address, home address, phone number, payment details, passwords, or raw IP addresses.</p>
+
+          <h2>3. Strict No-PII Rule &amp; Immediate Deletion</h2>
+          <p>
+            <strong>Do NOT include personal information</strong> (names, emails, addresses, phone numbers, social handles, private chats, passwords, API keys, or identifiable personal details in screenshots) in any bug report.
+            Our automated scrubber replaces file paths, OS usernames, hostnames, emails, IP addresses, and common tokens with placeholders (<code>&lt;PATH&gt;</code>, <code>&lt;USER&gt;</code>, <code>&lt;HOST&gt;</code>, <code>&lt;EMAIL&gt;</code>, <code>&lt;IP&gt;</code>, <code>&lt;TOKEN&gt;</code>).
+            Because automated scrubbing cannot read text embedded inside screenshots, any bug report found to contain personal information <strong>will be deleted immediately</strong>.
+          </p>
+
+          <h2>4. Security &amp; Abuse Prevention</h2>
+          <ul>
+            <li>Invisible Proof-of-Work challenge (no CAPTCHA, no tracking) to deter automated spam.</li>
+            <li>Per-request rate limiting using an ephemeral, daily-salted HMAC-SHA256 hash in memory &mdash; <strong>raw IP addresses are never logged or stored</strong>.</li>
+            <li>ZIP magic-header verification with immediate deletion of invalid/spoofed uploads.</li>
+            <li>TLS/HTTPS encryption in transit and private Cloud Storage with public access blocked.</li>
+          </ul>
+
+          <h2>5. Storage &amp; Service Providers</h2>
+          <ul>
+            <li><strong>Google Cloud Platform (<code>europe-west2</code>, London, UK):</strong> Cloud Run API, private Cloud Storage bucket, Cloud Firestore metadata, and Firebase Hosting.</li>
+            <li><strong>GitHub (Private Repository):</strong> Scrubbed text summary only (Report ID, metadata, Title, Description, Steps to Reproduce) filed as a private developer issue. Full <code>.zip</code> archives and screenshots remain strictly inside our private Google Cloud Storage bucket.</li>
+          </ul>
+
+          <h2>6. Retention &amp; Automatic Deletion</h2>
+          <ul>
+            <li><strong>Cloud Storage <code>.zip</code> archives:</strong> Automatically deleted after <strong>60 days</strong>.</li>
+            <li><strong>Firestore metadata records:</strong> Automatically deleted after <strong>60 days</strong> (TTL policy).</li>
+            <li><strong>Immediate deletion:</strong> Reports containing personal information or deletion requests are removed immediately.</li>
+            <li><strong>Offline reports:</strong> Saved only on your computer in <code>user://bug_reports</code> until you remove or share them.</li>
+          </ul>
+
+          <h2>7. Your Rights (UK GDPR, EU GDPR &amp; CCPA)</h2>
+          <p>
+            To request access, correction, or <strong>immediate deletion</strong> of a submitted report, email <strong>[Contact Email]</strong> with the Report Reference ID shown on submission (<code>br_YYYYMMDDHHMMSS_...</code>). You may also lodge a complaint with your local data protection authority (in the UK: the Information Commissioner&rsquo;s Office).
+          </p>
+
+          <h2>8. Children&rsquo;s Privacy</h2>
+          <p>
+            Our bug reporter is not intended to collect personal information from anyone, including children under 13 (or the applicable age of consent). If you believe personal information was submitted, email <strong>[Contact Email]</strong> and we will delete it immediately.
+          </p>
+
+          <h2>9. Website Preferences</h2>
+          <p>
+            This website does not use advertising cookies. It stores only <code>eagle_ui_theme</code> in browser local storage to remember your chosen theme preview. External links (Steam, Discord) are governed by their own privacy policies.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Eagle! MiniGolf Architect. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="blog.html">Blog</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="press.html">Press Kit</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="eula.html">EULA</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
