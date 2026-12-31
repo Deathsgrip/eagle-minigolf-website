@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eagle! MiniGolf Architect — Build, Manage &amp; Play Crazy-Golf Resorts</title>
+  <meta name="description" content="Design wild mini-golf resorts across 13 biomes, run the tycoon clubhouse, and tee off in 1st-person or local hotseat. 16 prebuilt courses, 14 original tracks, modding &amp; 16 languages.">
+  <meta property="og:title" content="Eagle! MiniGolf Architect">
+  <meta property="og:description" content="Build wild mini-golf resorts, manage guests &amp; staff, and play your own courses in 1st-person.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deathsgrip.github.io/eagle-minigolf-website/">
+  <meta property="og:image" content="https://deathsgrip.github.io/eagle-minigolf-website/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eagle! MiniGolf Architect">
+  <meta name="twitter:description" content="Mini-golf architect, resort tycoon, and 1st-person putting in one cozy-meets-chaotic package.">
+  <meta name="twitter:image" content="https://deathsgrip.github.io/eagle-minigolf-website/assets/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("eagle_ui_theme") || ""; } catch (e) {}
+      var t = q || saved || "sunlit";
+      if (["sunlit", "nordic", "championship", "clubhouse"].indexOf(t) === -1) t = "sunlit";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="15" stroke="currentColor" stroke-width="3.2" opacity="0.92"/>
+            <path d="M18 46.5c6.2-3.4 21.8-3.4 28 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M31 48V15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M31 15.5l17.5 6.8c.9.35.9 1.65 0 2L31 31V15.5z" fill="currentColor"/>
+            <circle cx="42.5" cy="44" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EAGLE!</span>
+          <span class="brand-sub">MiniGolf Architect</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#biomes">Biomes</a>
+        <a href="#soundtrack">Soundtrack</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#updates">Patch Notes</a>
+        <a href="press.html">Press Kit</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="UI visual style">
+        <button class="theme-btn" type="button" data-theme-set="sunlit">
+          <span class="theme-dot" style="background:#12784B"></span>Sunlit
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="nordic">
+          <span class="theme-dot" style="background:#26C993"></span>Nordic
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="championship">
+          <span class="theme-dot" style="background:#EAB308"></span>Pro
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="clubhouse">
+          <span class="theme-dot" style="background:#38BDF8"></span>Classic
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Mini-Golf Tycoon · Architect · 1st-Person · <span id="hero-version">v1.0.4</span></span>
+          <h1>Build Wild Resorts. Run the Clubhouse. Sink the Putt.</h1>
+          <p class="lead">Craft kinetic crazy-golf courses across 13 distinct biomes, balance guests, staff &amp; weather as Resort Director, and drop onto any tee to play solo, Pro Duels, or local hotseat.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#wishlist" data-config-link="steamWishlistUrl" data-label="Steam Wishlist">
+              Wishlist on Steam
+            </a>
+            <a class="btn btn-secondary" href="#discord" data-config-link="discordInviteUrl" data-label="Discord Community">
+              Join Discord
+            </a>
+            <a class="btn btn-secondary" href="#soundtrack">
+              Listen to OST
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">13</span>
+              <span class="stat-label">Themed Biomes</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">16</span>
+              <span class="stat-label">Prebuilt Courses</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">14</span>
+              <span class="stat-label">Original Tracks</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">16</span>
+              <span class="stat-label">Languages</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card hero-stage">
+          <div class="stage-viewport">
+            <span class="stage-badge" id="stage-badge">Sunny Day · Resort View</span>
+            <img id="stage-img-day" class="is-visible" src="assets/images/hero-day.jpg" alt="Sunlit mini-golf resort course view with windmills, bridges, and fountains">
+            <img id="stage-img-night" src="assets/images/hero-night.jpg" alt="UV night golf scene with glowing neon obstacles and volcano sculpture">
+            <img id="stage-img-ui" src="assets/images/ui-sunlit.jpg" alt="In-game Architect UI rendered in the selected theme">
+          </div>
+          <div class="stage-toolbar">
+            <div class="segmented" role="group" aria-label="Hero showcase view">
+              <button class="seg-btn active" type="button" data-stage-mode="day">Day</button>
+              <button class="seg-btn" type="button" data-stage-mode="night">Night Golf</button>
+              <button class="seg-btn" type="button" data-stage-mode="ui">In-Game UI</button>
+            </div>
+            <span class="stage-caption" id="stage-caption">Matching theme: Sunlit Editorial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pillars -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Build · Manage · Play</span>
+            <h2>Three Interlocking Games in One Resort</h2>
+          </div>
+          <p class="lead" style="margin:0;max-width:440px;">Every ramp, kiosk, and streetlight you place changes real physics, guest ratings, ticket revenue, and how your own 1st-person shots play.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="surface-card pillar-card">
+            <div class="pillar-media">
+              <img id="pillar-architect-img" src="assets/images/ui-sunlit.jpg" alt="Architect Mode building a hole with windmill, pipes, and banked turns">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-tag">01 · Architect Mode</span>
+              <h3>Kinetic Hole Engineering</h3>
+              <p>Snap together windmills, 360° loops, pipe shortcuts, pendulums, flippers, banked turns, ramps, and blueprints with live AI shot-line previews.</p>
+            </div>
+          </article>
+
+          <article class="surface-card pillar-card">
+            <div class="pillar-media">
+              <img src="assets/images/pillar-tycoon.jpg" alt="Guests playing across a bustling resort with kiosks, benches, and staff">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-tag">02 · Resort Tycoon</span>
+              <h3>Living Park Economy</h3>
+              <p>Balance green fees, snacks, pro shops, tiered staff, character perks, dynamic weather, night lighting, and 5-star objectives across Career &amp; Sandbox.</p>
+            </div>
+          </article>
+
+          <article class="surface-card pillar-card">
+            <div class="pillar-media">
+              <img src="assets/images/pillar-firstperson.jpg" alt="1st-person putting down a course toward a windmill obstacle">
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-tag">03 · 1st-Person &amp; Hotseat</span>
+              <h3>Play Every Hole Yourself</h3>
+              <p>Jump straight from Architect to the tee for Test Putts, Pro Duels, Tournaments, or local Hotseat—plus 16 Showcase &amp; Championship courses.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13-Biome Explorer -->
+    <section class="section" id="biomes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow-gold">13 Biomes &amp; Signature Tracks</span>
+            <h2>Tour Every Course Environment</h2>
+          </div>
+          <p class="lead" style="margin:0;max-width:440px;">From breezy woodland pines to glowing UV arenas, haunted manors, candy valleys, and lunar craters—each with its own ambience and Grand Scenery unlock.</p>
+        </div>
+
+        <div class="surface-card biome-shell">
+          <div class="biome-showcase">
+            <div class="biome-frame">
+              <img id="biome-img" src="assets/images/biomes/emerald_pines_day.jpg" alt="Emerald Pines biome course preview">
+            </div>
+            <div class="biome-meta">
+              <div class="biome-chips">
+                <span class="chip" id="biome-climate">Temperate</span>
+                <span class="chip chip-gold" id="biome-obstacle">Grand Clubhouse Arch</span>
+              </div>
+              <h3 id="biome-title" style="font-size:1.65rem;">Emerald Pines</h3>
+              <p id="biome-desc">Sunlit pine fairways, timber bridges, sparkling fountains, and classic resort charm—the ideal home for your flagship clubhouse.</p>
+              <div class="segmented" id="biome-time-toggle" role="group" aria-label="Biome lighting" style="align-self:flex-start;">
+                <button class="seg-btn active" type="button" data-biome-time="day">Day</button>
+                <button class="seg-btn" type="button" data-biome-time="night">Night Golf</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                <button class="btn btn-primary btn-sm" type="button" id="biome-play-btn">Sample OST Preview</button>
+                <a class="btn btn-secondary btn-sm" href="#gallery">View Full Gallery</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="biome-pills" id="biome-pills" role="tablist" aria-label="Select course biome"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Kinetic Obstacles -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Kinetic Setpieces</span>
+            <h2>Themed Obstacles Crafted for Chaos</h2>
+          </div>
+        </div>
+
+        <div class="obstacles-grid">
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/pirate-anchor.jpg" alt="Skullbone Anchor Gate obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">Skullbone Anchor Gate</span><span class="obstacle-biome">Skullbone Cove</span></div>
+          </div>
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/cyberglow-prism.jpg" alt="CyberGlow Prism Splitter obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">CyberGlow Prism Splitter</span><span class="obstacle-biome">CyberGlow Arena</span></div>
+          </div>
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/zen-bamboo.jpg" alt="Shishi-Odoshi Bamboo Gate obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">Shishi-Odoshi Bamboo Gate</span><span class="obstacle-biome">Sakura Zen</span></div>
+          </div>
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/magma-forge.jpg" alt="Obsidian Forge Gate obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">Obsidian Forge Gate</span><span class="obstacle-biome">Magma Ridge</span></div>
+          </div>
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/alpine-gondola.jpg" alt="Alpine Gondola Gate obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">Alpine Gondola Gate</span><span class="obstacle-biome">North Pole Pines</span></div>
+          </div>
+          <div class="surface-card obstacle-card">
+            <div class="obstacle-thumb"><img src="assets/images/obstacles/western-derrick.jpg" alt="Walking-Beam Derrick obstacle render"></div>
+            <div class="obstacle-info"><span class="obstacle-name">Walking-Beam Derrick</span><span class="obstacle-biome">Red Rock Gulch</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soundtrack Preview Player -->
+    <section class="section" id="soundtrack">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow-gold">Original Soundtrack</span>
+            <h2>Sample 4 of the 14 In-Game Tracks</h2>
+          </div>
+          <p class="lead" style="margin:0;max-width:440px;">Full-length stereo tracks play sequentially across menus, biomes, and Free Build. Click any track below to preview it directly in the browser.</p>
+        </div>
+
+        <div class="surface-card player-card">
+          <div class="now-playing">
+            <div class="np-top">
+              <div>
+                <div class="np-title" id="ost-title">Clubhouse Welcome</div>
+                <div class="np-biome" id="ost-sub">Main Menu &amp; Clubhouse Theme</div>
+              </div>
+              <div class="eq-bars" id="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="progress-row">
+              <span class="time-label" id="ost-cur">0:00</span>
+              <div class="progress-track" id="ost-progress" role="progressbar" aria-label="Track progress">
+                <div class="progress-fill" id="ost-fill"></div>
+              </div>
+              <span class="time-label" id="ost-dur">0:00</span>
+            </div>
+
+            <div class="player-controls">
+              <button class="btn btn-secondary btn-sm" type="button" id="ost-prev">Prev</button>
+              <button class="btn btn-primary btn-sm" type="button" id="ost-toggle">Play Preview</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="ost-next">Next</button>
+              <button class="btn btn-secondary btn-sm" type="button" id="ost-mute">Mute</button>
+            </div>
+            <audio id="ost-audio" preload="none"></audio>
+          </div>
+
+          <div class="track-list" id="ost-track-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Media Gallery</span>
+            <h2>In-Engine Screenshots</h2>
+          </div>
+          <p class="lead" style="margin:0;max-width:400px;">Click any frame to inspect full-size with arrow-key navigation.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-item" type="button" data-full="assets/images/biomes/skullbone_cove_night.jpg" data-caption="Skullbone Cove — Night Golf with blazing lighthouse beams and boardwalk lanterns">
+            <img src="assets/images/biomes/skullbone_cove_night.jpg" alt="Skullbone Cove at night with glowing lighthouse beams">
+            <span class="gallery-caption">Skullbone Cove · Night Golf</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="assets/images/biomes/sakura_zen_gardens_night.jpg" data-caption="Sakura Zen Gardens — Evening lanterns, torii gates, and cherry blossoms">
+            <img src="assets/images/biomes/sakura_zen_gardens_night.jpg" alt="Sakura Zen Gardens evening lighting">
+            <span class="gallery-caption">Sakura Zen · Evening</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="assets/images/biomes/emerald_pines_day.jpg" data-caption="Emerald Pines — Sunlit flagship resort with fountains, bridges, and classic turf">
+            <img src="assets/images/biomes/emerald_pines_day.jpg" alt="Emerald Pines daytime course view">
+            <span class="gallery-caption">Emerald Pines · Sunny Day</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="assets/images/grand-scenery.jpg" data-caption="Unlockable Grand Scenery landmarks — Wrecked Galleon, Crystal Spire, Mesa & Temple Guardian">
+            <img src="assets/images/grand-scenery.jpg" alt="Four Grand Scenery landmarks in-engine">
+            <span class="gallery-caption">Unlockable Grand Scenery</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="assets/images/pillar-firstperson.jpg" data-caption="1st-Person putting with live NPC visibility toggle and course map">
+            <img src="assets/images/pillar-firstperson.jpg" alt="1st-person putting down a mini-golf lane">
+            <span class="gallery-caption">1st-Person Putting &amp; Duels</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="assets/images/biomes/red_rock_gulch_night.jpg" data-caption="Red Rock Gulch — Desert canyon golf lit up after dusk">
+            <img src="assets/images/biomes/red_rock_gulch_night.jpg" alt="Red Rock Gulch night golf scene">
+            <span class="gallery-caption">Red Rock Gulch · Dusk</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modding, Accessibility & Languages -->
+    <section class="section">
+      <div class="container feature-split">
+        <div>
+          <span class="eyebrow">Built for Every Player</span>
+          <h2>Moddable, Accessible &amp; Global</h2>
+          <p class="lead">Designed from day one for comfortable play across resolutions, languages, color-vision profiles, and creator communities.</p>
+
+          <div class="feature-badges" style="margin-top:22px;">
+            <div class="surface-card mini-card">
+              <h3>16 Languages</h3>
+              <p>Complete UI translations across 16 locales including full right-to-left Arabic layout support.</p>
+            </div>
+            <div class="surface-card mini-card">
+              <h3>Mods &amp; 1P Courses</h3>
+              <p>Export Sandbox or Career courses as shareable 1st-Person packs with automatic required-mod checks.</p>
+            </div>
+            <div class="surface-card mini-card">
+              <h3>Accessibility First</h3>
+              <p>Protanopia, Deuteranopia &amp; Tritanopia modes, High / Extra-High Contrast, UI scaling &amp; Dyslexia font.</p>
+            </div>
+            <div class="surface-card mini-card">
+              <h3>4 Live UI Themes</h3>
+              <p>Switch between Sunlit Editorial, Nordic Mist, Championship Pro &amp; Classic Clubhouse right on this site—and in-game.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card a11y-shot">
+          <img src="assets/images/accessibility-ui.jpg" alt="In-game Accessibility settings menu showing contrast, font scaling, dyslexia font, and colorblind options">
+        </div>
+      </div>
+    </section>
+
+    <!-- News & Changelog -->
+    <section class="section" id="updates">
+      <div class="container">
+        <div class="surface-card news-shell">
+          <div class="section-header" style="margin-bottom:0;">
+            <div>
+              <span class="eyebrow">Latest Development Log</span>
+              <h2>What’s New &amp; Patch Notes</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Updates view">
+              <button class="seg-btn active" type="button" data-news-tab="news">News</button>
+              <button class="seg-btn" type="button" data-news-tab="changelog">Changelog</button>
+            </div>
+          </div>
+
+          <div class="news-grid" id="news-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section section-tight">
+      <div class="container">
+        <div class="surface-card cta-banner">
+          <div>
+            <h2>Ready to Break Ground on Your Resort?</h2>
+            <p>Wishlist notifications and Discord invites are ready to wire up right in <code>site-config.js</code>—explore the Press Kit anytime for logos and high-res screenshots.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary" href="#wishlist" data-config-link="steamWishlistUrl" data-label="Steam Wishlist">Wishlist on Steam</a>
+            <a class="btn btn-secondary" href="#discord" data-config-link="discordInviteUrl" data-label="Discord Community">Join Discord</a>
+            <a class="btn btn-gold" href="press.html">Open Press Kit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Eagle! MiniGolf Architect. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="#biomes">Biomes</a>
+        <a href="#soundtrack">Soundtrack</a>
+        <a href="#updates">Patch Notes</a>
+        <a href="press.html">Press Kit</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" type="button" id="lb-prev">Prev</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="lb-next">Next</button>
+          <button class="btn btn-primary btn-sm" type="button" id="lb-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

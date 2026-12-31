@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunlit">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Press Kit — Eagle! MiniGolf Architect</title>
+  <meta name="description" content="Official press kit, fact sheet, copy-ready descriptions, logos, and screenshots for Eagle! MiniGolf Architect.">
+  <meta property="og:title" content="Eagle! MiniGolf Architect — Press Kit">
+  <meta property="og:url" content="https://deathsgrip.github.io/eagle-minigolf-website/press.html">
+  <meta property="og:image" content="https://deathsgrip.github.io/eagle-minigolf-website/assets/og-card.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-emblem.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get("theme");
+      var saved = "";
+      try { saved = localStorage.getItem("eagle_ui_theme") || ""; } catch (e) {}
+      var t = q || saved || "sunlit";
+      if (["sunlit", "nordic", "championship", "clubhouse"].indexOf(t) === -1) t = "sunlit";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <script defer src="site-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="15" stroke="currentColor" stroke-width="3.2" opacity="0.92"/>
+            <path d="M18 46.5c6.2-3.4 21.8-3.4 28 0" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+            <path d="M31 48V15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M31 15.5l17.5 6.8c.9.35.9 1.65 0 2L31 31V15.5z" fill="currentColor"/>
+            <circle cx="42.5" cy="44" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">EAGLE!</span>
+          <span class="brand-sub">Press Kit</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="index.html#biomes">Biomes</a>
+        <a href="index.html#soundtrack">Soundtrack</a>
+        <a href="index.html#updates">Patch Notes</a>
+        <a href="press.html" class="active">Press Kit</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="UI visual style">
+        <button class="theme-btn" type="button" data-theme-set="sunlit">
+          <span class="theme-dot" style="background:#12784B"></span>Sunlit
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="nordic">
+          <span class="theme-dot" style="background:#26C993"></span>Nordic
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="championship">
+          <span class="theme-dot" style="background:#EAB308"></span>Pro
+        </button>
+        <button class="theme-btn" type="button" data-theme-set="clubhouse">
+          <span class="theme-dot" style="background:#38BDF8"></span>Classic
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="press-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-gold">Media &amp; Creator Assets</span>
+        <h1>Eagle! MiniGolf Architect — Press Kit</h1>
+        <p class="lead" style="max-width:680px;">Approved logos, high-resolution screenshots, copy-ready game descriptions, and key facts for journalists, streamers, and showcase pages.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container press-grid">
+        <aside class="surface-card fact-list">
+          <h3 style="margin-bottom:4px;">Fact Sheet</h3>
+          <div class="fact-row"><span class="fact-label">Title</span><span class="fact-value">Eagle! MiniGolf Architect</span></div>
+          <div class="fact-row"><span class="fact-label">Genre</span><span class="fact-value">Tycoon / Builder / Sports (Mini-Golf)</span></div>
+          <div class="fact-row"><span class="fact-label">Engine</span><span class="fact-value">Godot 4.8 (.NET / C#, Forward+)</span></div>
+          <div class="fact-row"><span class="fact-label">Modes</span><span class="fact-value">Career, Sandbox, 1st-Person, Pro Duels, Tournaments, Local Hotseat</span></div>
+          <div class="fact-row"><span class="fact-label">Biomes</span><span class="fact-value">13 Distinct Biomes + 16 Prebuilt Courses</span></div>
+          <div class="fact-row"><span class="fact-label">Soundtrack</span><span class="fact-value">14 Full-Length Original Stereo Tracks</span></div>
+          <div class="fact-row"><span class="fact-label">Languages</span><span class="fact-value">16 Languages (incl. RTL Arabic)</span></div>
+          <div class="fact-row"><span class="fact-label">Status</span><span class="fact-value" id="press-status">In Active Development (v1.0.4)</span></div>
+          <div class="fact-row"><span class="fact-label">Press Contact</span><span class="fact-value" id="press-contact">Add in site-config.js</span></div>
+        </aside>
+
+        <div>
+          <div class="surface-card copy-block">
+            <div class="copy-head">
+              <h3>Short Pitch</h3>
+              <button class="btn btn-secondary btn-sm" type="button" data-copy-target="short-pitch">Copy Text</button>
+            </div>
+            <p id="short-pitch">Design wild kinetic mini-golf resorts across 13 themed biomes, manage guests, staff, and dynamic weather as Resort Director, and drop straight onto any tee to play your own creations in 1st-person or local hotseat.</p>
+          </div>
+
+          <div class="surface-card copy-block">
+            <div class="copy-head">
+              <h3>Full Description</h3>
+              <button class="btn btn-secondary btn-sm" type="button" data-copy-target="full-desc">Copy Text</button>
+            </div>
+            <p id="full-desc">Eagle! MiniGolf Architect blends tactile course-building, deep resort management, and hands-on 1st-person putting into a single cohesive game. Snap together windmills, 360-degree loops, pipe shortcuts, pendulums, flippers, banked turns, and themed scenery across 13 distinct environments—from sunlit Emerald Pines and Red Rock Gulch to Skullbone Cove, CyberGlow Arena, Sakura Zen Gardens, and Lunar Crater Station. Keep guests smiling with snack kiosks, pro shops, tiered staff, evening lighting, and fair difficulty curves, then challenge Pro Duels, Tournaments, or friends in local hotseat across your own courses or 16 shipped Showcase and Championship layouts. Includes modding support with shareable 1st-person course packs, 14 original stereo tracks, 4 selectable UI themes, comprehensive accessibility options, and 16 languages.</p>
+          </div>
+
+          <div class="surface-card copy-block">
+            <h3 style="margin-bottom:10px;">Key Features</h3>
+            <ul>
+              <li><strong>Architect Builder:</strong> Modular tees, greens, ramps, banked turns, pipes, blueprints &amp; live AI shot-line previews.</li>
+              <li><strong>Resort Tycoon:</strong> Guests with archetypes &amp; moods, tiered staff, character perks, loans, weather, night golf &amp; 5-star objectives.</li>
+              <li><strong>1st-Person Putting &amp; Multiplayer:</strong> Test mode, solo rounds, Pro Duels, Tournaments, and local Hotseat multiplayer.</li>
+              <li><strong>16 Prebuilt Courses:</strong> 6 nine-hole, 6 eighteen-hole, 1 twenty-five-hole benchmark, and 3 twenty-seven-hole Championships.</li>
+              <li><strong>Modding &amp; Accessibility:</strong> Shareable 1P course packs, 16 languages (incl. RTL Arabic), colorblind palettes, High/Extra-High Contrast, UI scaling &amp; Dyslexia font.</li>
+            </ul>
+          </div>
+
+          <h2 style="margin:28px 0 16px;">Downloadable Media</h2>
+          <div class="download-grid">
+            <div class="surface-card download-card">
+              <div class="download-preview is-logo"><img src="assets/logo-emblem.svg" alt="Vector emblem logo"></div>
+              <div class="download-meta"><span class="download-name">Logo Emblem (SVG)</span><a class="btn btn-primary btn-sm" href="assets/logo-emblem.svg" download>Save</a></div>
+            </div>
+            <div class="surface-card download-card">
+              <div class="download-preview"><img src="assets/og-card.jpg" alt="Social share key art"></div>
+              <div class="download-meta"><span class="download-name">Key Art (1200×630)</span><a class="btn btn-primary btn-sm" href="assets/og-card.jpg" download>Save</a></div>
+            </div>
+            <div class="surface-card download-card">
+              <div class="download-preview"><img src="assets/images/hero-day.jpg" alt="Daytime resort hero shot"></div>
+              <div class="download-meta"><span class="download-name">Hero Day Shot</span><a class="btn btn-primary btn-sm" href="assets/images/hero-day.jpg" download>Save</a></div>
+            </div>
+            <div class="surface-card download-card">
+              <div class="download-preview"><img src="assets/images/biomes/sakura_zen_gardens_night.jpg" alt="Sakura Zen Gardens evening shot"></div>
+              <div class="download-meta"><span class="download-name">Sakura Zen (Night)</span><a class="btn btn-primary btn-sm" href="assets/images/biomes/sakura_zen_gardens_night.jpg" download>Save</a></div>
+            </div>
+            <div class="surface-card download-card">
+              <div class="download-preview"><img src="assets/images/grand-scenery.jpg" alt="Grand Scenery showcase"></div>
+              <div class="download-meta"><span class="download-name">Grand Scenery</span><a class="btn btn-primary btn-sm" href="assets/images/grand-scenery.jpg" download>Save</a></div>
+            </div>
+            <div class="surface-card download-card">
+              <div class="download-preview"><img src="assets/images/pillar-firstperson.jpg" alt="1st-person putting screenshot"></div>
+              <div class="download-meta"><span class="download-name">1st-Person Putting</span><a class="btn btn-primary btn-sm" href="assets/images/pillar-firstperson.jpg" download>Save</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Eagle! MiniGolf Architect. Assets approved for editorial &amp; creator coverage.</span>
+      <div class="footer-links">
+        <a href="index.html">Back to Main Site</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
