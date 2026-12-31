@@ -45,6 +45,24 @@ window.EAGLE_ROADMAP = {
           summary: "Single-counted weights, water edge cap, broad 1.50 Sweet-Spot plateau & smooth severity ramps.",
           area: "Tycoon",
           milestone: "v1.0.4"
+        },
+        {
+          title: "89 New Scenery Props, Statues, Fountains & Over-Course Layer",
+          summary: "77 themed props, 12 hero statues/fountains, Tier 4 ambient animations, 22 Over-Course tunnels/roofs & 2-axis Theme × Type sorting.",
+          area: "Architect",
+          milestone: "v1.0.5"
+        },
+        {
+          title: "Cloud Bug Reporter, EULA & Privacy Policy",
+          summary: "GCP Cloud Run + signed GCS 60-day uploads, Discord/GitHub Issue sync, mandatory fields, PII scrubbing & draft legal docs.",
+          area: "Platform",
+          milestone: "v1.0.5"
+        },
+        {
+          title: "UI Opacity, Resizable News, CyberGlow UV Fix & Win11 Export",
+          summary: "40%–100% UI Opacity with HC/XHC floors, resizable News card, night windmill UV fix & verified Win11 build (877 MB / 389 MB zip, 255 FPS @ 4K).",
+          area: "Platform",
+          milestone: "v1.0.5"
         }
       ]
     },
@@ -54,32 +72,18 @@ window.EAGLE_ROADMAP = {
       subtitle: "Actively being built",
       items: [
         {
-          title: "Cloud Bug Report Upload Endpoint",
-          summary: "GCP Cloud Run + signed Cloud Storage ZIP uploads wired directly to the in-game 'Send Automatically' button.",
-          area: "Platform",
-          milestone: "v1.1",
-          progress: 35
-        },
-        {
           title: "Steam Store Page & Wishlist Funnel",
-          summary: "Final trailer capture, capsule art polish, and live Steam Wishlist / Discord integration.",
+          summary: "Win11 export, specs & legal docs ready; finalizing trailer capture, capsule art polish & live Steam/Discord links.",
           area: "Platform",
           milestone: "Launch Prep",
-          progress: 50
-        },
-        {
-          title: "CyberGlow UV Material Lighting Pass",
-          summary: "Fix cyan-tinted windmill silhouettes under UV neon lighting and tune bloom balance across night biomes.",
-          area: "Audio & Art",
-          milestone: "v1.0.5",
-          progress: 25
+          progress: 65
         },
         {
           title: "Archetype Complexity & AI Par Check",
           summary: "Let Pro/Thrill-Seeker guests enjoy high-challenge holes and soften Too Hard flags when guests average near par.",
           area: "Tycoon",
           milestone: "v1.1",
-          progress: 20
+          progress: 25
         }
       ]
     },

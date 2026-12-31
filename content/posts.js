@@ -6,6 +6,29 @@
 
 window.EAGLE_CONTENT_POSTS = [
   {
+    slug: "scenery-expansion-over-course-and-ui-polish",
+    tag: "NEW",
+    category: "Patch Notes",
+    date: "Dec 31, 2026",
+    version: "v1.0.5",
+    readTime: "3 min read",
+    title: "89 New Scenery Props, Over-Course Tunnels, UI Opacity & Cloud Bug Reports",
+    excerpt: "Our biggest art and polish pass yet: 77 new themed props, 12 hero statues and fountains, 22 Over-Course roofs and tunnels, UI Opacity controls, resizable News, and a verified Windows 11 release build.",
+    coverImg: "assets/images/ui-sunlit.jpg",
+    coverAlt: "Eagle! MiniGolf Architect v1.0.5 scenery expansion and polished UI",
+    paragraphs: [
+      "Every biome just received a major decorative upgrade: 77 brand-new themed scenery props refined across three concept-to-3D polish passes, plus 6 hero statues and 6 hero fountains—all brought to life with Tier 4 ambient, wind, and water animations. To keep the expanded catalog effortless to browse, the Scenery dock now uses a 2-axis Theme × Type filter layout with 338 freshly baked studio-slate thumbnails.",
+      "We also introduced the Over-Course layer: 22 roof, tunnel, cave, and arch pieces that place directly over fairways, tees, cups, curves, and banked turns without obstructing 1st-Person or Tycoon play. Deleting one is just as clean—your first Bulldoze removes only the overhead piece, Undo restores it, and a second Bulldoze clears the track beneath.",
+      "On the UI and platform side, Settings -> Display now features a live UI Opacity scale (40%–100%) with automatic High Contrast and Extra High Contrast readability floors, and the Main Menu News & Change Log card can be dragged and resized with a one-click reset. Our Cloud Run Bug Reporter is now wired up alongside mandatory fields, automatic PII scrubbing, and draft EULA/Privacy documentation—and CyberGlow Arena's night windmill UV lighting has been fixed.",
+      "Finally, we shipped our verified Windows 11 Release Export: 877 MB uncompressed (389 MB zipped), averaging 255.3 FPS at 4K across 4 dense 18-hole courses with peak 1.32 GB VRAM and 2.31 GB RAM on our RX 9070 XT test rig, backed by 856/856 unit tests, 204/204 headless QA assertions, and a 20-year economy soak."
+    ],
+    highlights: [
+      "89 new 3-iteration-polished models (77 themed props, 6 statues, 6 fountains) + 22 Over-Course tunnels/roofs & 2-axis Theme × Type Scenery UI.",
+      "UI Opacity scale (40%–100%) with HC/XHC floors, resizable Main Menu News & Change Log card & 4-theme contrast/popup fixes.",
+      "Live Cloud Run Bug Reporter with mandatory fields & PII scrubbing, CyberGlow night windmill UV fix, and verified Win11 export (877 MB / 389 MB zip, 255 FPS @ 4K)."
+    ]
+  },
+  {
     slug: "four-ui-themes-and-fast-boot",
     tag: "NEW",
     category: "Devlog",
@@ -116,6 +139,16 @@ window.EAGLE_CONTENT_POSTS = [
 ];
 
 window.EAGLE_CONTENT_CHANGELOG = [
+  {
+    version: "v1.0.5",
+    date: "Dec 2026",
+    title: "Scenery Expansion, Over-Course Layer, Cloud Bug Reporter & UI Opacity",
+    highlights: [
+      "Added 89 polished scenery, statue & fountain models, Tier 4 ambient animations, 22 Over-Course tunnels/roofs & 2-axis Theme × Type sorting.",
+      "Added UI Opacity scale (40%–100%) with HC/XHC floors, resizable Main Menu News card & 4-theme contrast/popup fixes.",
+      "Wired Cloud Run Bug Reporter with mandatory fields & PII protection, fixed CyberGlow night windmill UV lighting & verified Win11 export (877 MB / 389 MB zip)."
+    ]
+  },
   {
     version: "v1.0.4",
     date: "Dec 2026",

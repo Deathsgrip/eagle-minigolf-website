@@ -2,7 +2,7 @@
 // Fill in the empty strings below when your store, community, and press links are ready.
 window.EAGLE_SITE_CONFIG = {
   gameTitle: "Eagle! MiniGolf Architect",
-  latestVersion: "v1.0.4",
+  latestVersion: "v1.0.5",
   releaseStatus: "In Active Development",
   steamWishlistUrl: "",   // e.g. "https://store.steampowered.com/app/XXXXXX/Eagle_MiniGolf_Architect/"
   discordInviteUrl: "",   // e.g. "https://discord.gg/your-invite"
